@@ -2,14 +2,7 @@ var express = require('express');
 var router = express.Router();
 
 router.get('/', function(req, res, next) {
-  res.send(`
-    <h1>🍔 Мой сайт бургеров </h1>
-    <ul>
-      <li><a href="/cheeseburger">Чизбургер</a></li>
-      <li><a href="/chickenburger">Куриный бургер</a></li>
-      <li><a href="/doublecheeseburger">Двойной чизбургер</a></li>
-    </ul>
-  `);
+  res.render('index', { title: 'Мой сайт бургеров' });
 });
 
 /* Страница Чизбургер */
