@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title || 'Бургерная' %></title>
   
-  <!-- Bootstrap CSS -->
+  <!-- Bootstrap CSS (без пробелов в URL!) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   
-  <!-- Свой стиль (если нужен) -->
+  <!-- Свой стиль -->
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
@@ -30,13 +30,16 @@
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" href="/cheeseburger">Чизбургер</a>
+            <a class="nav-link" href="/burgers/cheeseburger">Чизбургер</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/chickenburger">Куриный бургер</a>
+            <a class="nav-link" href="/burgers/chickenburger">Куриный бургер</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/doublecheeseburger">Двойной чизбургер</a>
+            <a class="nav-link" href="/burgers/doublecheeseburger">Двойной чизбургер</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/burgers/blackburger">Black Burger</a>
           </li>
         </ul>
       </div>
@@ -48,7 +51,7 @@
     <%- body %>
   </main>
 
-  <!-- Bootstrap JS -->
+  <!-- Bootstrap JS (без пробелов!) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
