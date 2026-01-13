@@ -6,7 +6,7 @@ const Burger = require('./models/burger.js').Burger;
 const goodBurger = new Burger({
   title: "Black Burger",
   nick: "blackburger",
-  avatar: "/images/blackburger.jpg",
+  avatar: "/images/blackburger.png",
   desc: "Чёрный бургер с говяжьим патти и сыром."
 });
 

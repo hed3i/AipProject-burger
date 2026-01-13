@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title || 'Бургерная' %></title>
   
-  <!-- Bootstrap CSS (без пробелов в URL!) -->
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   
   <!-- Свой стиль -->
@@ -29,18 +29,17 @@
       
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" href="/burgers/cheeseburger">Чизбургер</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/burgers/chickenburger">Куриный бургер</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/burgers/doublecheeseburger">Двойной чизбургер</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/burgers/blackburger">Black Burger</a>
-          </li>
+          <% if (typeof nav === 'object' && nav.length > 0) { %>
+            <% nav.forEach(function(item) { %>
+              <li class="nav-item">
+                <a class="nav-link" href="/burgers/<%= item.nick %>"><%= item.title %></a>
+              </li>
+            <% }); %>
+          <% } else { %>
+            <li class="nav-item">
+              <span class="nav-link text-muted">Меню загружается...</span>
+            </li>
+          <% } %>
         </ul>
       </div>
     </div>
@@ -51,7 +50,7 @@
     <%- body %>
   </main>
 
-  <!-- Bootstrap JS (без пробелов!) -->
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

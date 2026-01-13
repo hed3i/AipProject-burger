@@ -2,13 +2,13 @@ var data = [
   {
     title: "Чизбургер",
     nick: "cheeseburger",
-    avatar: "/images/cheeseburger.jpg",
+    avatar: "/images/cheeseburger.png",
     desc: "Сочный говяжий бургер с сыром чеддер и свежими овощами."
   },
   {
     title: "Куриный бургер",
     nick: "chickenburger",
-    avatar: "/images/chickenburger.jpg",
+    avatar: "/images/chickenburger.png",
     desc: "Нежная куриная котлета в панировке с соусом и салатом."
   },
   {
