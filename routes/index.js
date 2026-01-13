@@ -3,8 +3,10 @@ var router = express.Router();
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  req.session.greeting = "Добро пожаловать в Бургерную!";
-  res.render('index', { title: 'Бургерная' });
+  res.render('index', {
+    title: 'Бургерная',
+    counter: req.session.counter
+  });
 });
 
 module.exports = router;
