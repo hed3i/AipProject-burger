@@ -9,21 +9,25 @@ const burgerSchema = new mongoose.Schema({
   desc: String
 });
 
+burgerSchema.methods.getInfo = function() {
+  return `${this.title} — ${this.desc}`;
+};
+
 const Burger = mongoose.model('Burger', burgerSchema);
 
 const testBurger = new Burger({
-  title: "Тестовый бургер",
-  nick: "testburger",
-  avatar: "/images/test.jpg",
-  desc: "Это тестовый бургер из Mongoose."
+  title: "Black Burger",
+  nick: "blackburger",
+  avatar: "/images/blackburger.jpg",
+  desc: "Экстравагантный бургер с чёрной булочкой, сочным говяжьим патти, расплавленным сыром моцарелла, маринованными огурцами и острым чесночным соусом."
 });
 
 testBurger.save()
   .then(() => {
-    console.log('✅ Бургер сохранён!');
+    console.log(testBurger.getInfo()); 
     mongoose.connection.close();
   })
   .catch(err => {
-    console.error('❌ Ошибка:', err);
+    console.error('Ошибка:', err);
     mongoose.connection.close();
   });
