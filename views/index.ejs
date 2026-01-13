@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<% layout('./layout/page.ejs') %>
+
+<h2>Меню</h2>
+<ul>
+  <li><a href="/cheeseburger">Чизбургер</a></li>
+  <li><a href="/chickenburger">Куриный бургер</a></li>
+  <li><a href="/doublecheeseburger">Двойной чизбургер</a></li>
+</ul>

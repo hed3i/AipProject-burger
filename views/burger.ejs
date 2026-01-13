@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-</head>
-<body>
-    <h1><%= title %></h1>
-    <img src="<%= picture %>" alt="<%= title %>" style="max-width: 300px; height: auto;">
-    <h4>Описание: <%= desc %></h4>
-    <p><a href="/">← Назад к меню</a></p>
-</body>
-</html>
+<% layout('./layout/page.ejs') %>
+
+<h1><%= title %></h1>
+<img src="<%= picture %>" alt="<%= title %>" style="max-width: 300px; height: auto;">
+<p><strong>Описание:</strong> <%= desc %></p>
+<p><a href="/">← Назад к меню</a></p>
