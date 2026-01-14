@@ -14,4 +14,17 @@ router.get('/logreg', function(req, res, next) {
   res.render('logreg', { title: 'Вход в Бургерную' });
 });
 
+/* POST login/registration page */
+router.post('/logreg', function(req, res, next) {
+  var username = req.body.username;
+  var password = req.body.password;
+
+  console.log('Получено:');
+  console.log('Имя:', username);
+  console.log('Пароль:', password);
+
+  // Пока просто перенаправляем на главную
+  res.redirect('/');
+});
+
 module.exports = router;
