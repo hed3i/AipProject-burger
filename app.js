@@ -39,7 +39,11 @@ app.use(function(req, res, next) {
   next();
 });
 
+// Глобальное меню
 app.use(require("./middlewares/createMenu.js"));
+
+// Глобальный пользователь
+app.use(require("./middlewares/createUser.js"));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);

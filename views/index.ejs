@@ -1,9 +1,22 @@
 <% layout('./layout/page.ejs') %>
 
 <div class="text-center">
+  <% if (user) { %>
+    <div class="alert alert-success">
+      <h2>Привет, <%= user.username %>! 🍔</h2>
+      <p>Добро пожаловать обратно в нашу Бургерную!</p>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info">
+      <h2>Привет, гость!</h2>
+      <p><a href="/logreg" class="btn btn-primary">Войдите или зарегистрируйтесь</a>, чтобы получить персональный опыт.</p>
+    </div>
+  <% } %>
+
   <h1><%= title %></h1>
   <p>Добро пожаловать в нашу бургерную!</p>
-  <div class="alert alert-info mt-4">
+  
+  <div class="alert alert-light mt-4">
     Вы посетили сайт <strong><%= counter %></strong> раз(а).
   </div>
 </div>
