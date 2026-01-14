@@ -1,13 +1,16 @@
-var mongoose = require('mongoose');
-var crypto = require('crypto'); 
+const mongoose = require('mongoose');
+const crypto = require('crypto');
 
-var Schema = mongoose.Schema;
+const Schema = mongoose.Schema;
 
-var userSchema = new Schema({
+const userSchema = new Schema({
   username: {
     type: String,
     unique: true,
-    required: true
+    required: true,
+    trim: true, 
+    minlength: 3,
+    maxlength: 30
   },
   hashedPassword: {
     type: String,
@@ -25,8 +28,11 @@ var userSchema = new Schema({
 
 userSchema.virtual('password')
   .set(function(password) {
+    if (!password) {
+      throw new Error('Пароль не может быть пустым');
+    }
     this._plainPassword = password;
-    this.salt = Math.random() + '';
+    this.salt = Math.random().toString(36).substring(2); 
     this.hashedPassword = this.encryptPassword(password);
   })
   .get(function() {
@@ -34,7 +40,17 @@ userSchema.virtual('password')
   });
 
 userSchema.methods.encryptPassword = function(password) {
-  return crypto.createHmac('sha1', this.salt).update(password).digest('hex');
+  return crypto
+    .createHmac('sha256', this.salt) 
+    .update(password)
+    .digest('hex');
 };
+
+userSchema.methods.checkPassword = function(password) {
+  return this.encryptPassword(password) === this.hashedPassword;
+};
+
+userSchema.set('toJSON', { virtuals: false });
+userSchema.set('toObject', { virtuals: false });
 
 module.exports.User = mongoose.model('User', userSchema);

@@ -2,21 +2,51 @@
 
 <div class="container mt-4">
   <h1>Вход / Регистрация</h1>
-  <p>Введите имя пользователя и пароль. Если аккаунта нет — он будет создан.</p>
+  <p class="text-muted">Введите имя пользователя и пароль. Если аккаунта нет — он будет создан.</p>
 
-  <form class="row g-3" action="/logreg" method="POST">
-    <div class="col-md-6">
-      <label for="username" class="form-label">Имя пользователя</label>
-      <input type="text" class="form-control" id="username" name="username" required>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
+  <% } %>
 
-    <div class="col-md-6">
-      <label for="password" class="form-label">Пароль</label>
-      <input type="password" class="form-control" id="password" name="password" required>
-    </div>
+  <div class="card p-4 shadow-sm">
+    <form class="row g-3" action="/logreg" method="POST">
+      <div class="col-md-6">
+        <label for="username" class="form-label fw-bold">Имя пользователя</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="username" 
+          name="username" 
+          required
+          minlength="3"
+          maxlength="30"
+          value="<%= typeof username !== 'undefined' ? username : '' %>"
+        >
+        <div class="form-text">От 3 до 30 символов</div>
+      </div>
 
-    <div class="col-12">
-      <button type="submit" class="btn btn-primary">Войти / Зарегистрироваться</button>
-    </div>
-  </form>
+      <div class="col-md-6">
+        <label for="password" class="form-label fw-bold">Пароль</label>
+        <input 
+          type="password" 
+          class="form-control" 
+          id="password" 
+          name="password" 
+          required
+          minlength="6"
+        >
+        <div class="form-text">Минимум 6 символов</div>
+      </div>
+
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+          <i class="bi bi-box-arrow-in-right me-2"></i>
+          Войти / Зарегистрироваться
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
