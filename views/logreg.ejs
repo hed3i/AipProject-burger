@@ -1,0 +1,22 @@
+<% layout('./layout/page.ejs') %>
+
+<div class="container mt-4">
+  <h1>Вход / Регистрация</h1>
+  <p>Введите имя пользователя и пароль. Если аккаунта нет — он будет создан.</p>
+
+  <form class="row g-3" action="/logreg" method="POST">
+    <div class="col-md-6">
+      <label for="username" class="form-label">Имя пользователя</label>
+      <input type="text" class="form-control" id="username" name="username" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="password" class="form-label">Пароль</label>
+      <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Войти / Зарегистрироваться</button>
+    </div>
+  </form>
+</div>
